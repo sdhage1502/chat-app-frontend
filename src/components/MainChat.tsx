@@ -123,7 +123,7 @@ const MainChat: React.FC<{
 
   return (
     <div className="flex-1 flex flex-col h-screen bg-white">
-    // Header
+    {/* // Header */}
       <div className="border-b border-gray-200 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <img src={chatgpticon} alt="Logo" className="w-44 h-22" >
