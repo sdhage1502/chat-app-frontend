@@ -9,10 +9,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Rocket,
-  Home
 } from 'lucide-react';
+
 import logo from '../assets/logo.svg';
 import smalllogo from '../assets/smalllogo.svg';
+import homeicon from '../assets/home.svg'; 
 
 interface Chat {
   id: string;
@@ -21,10 +22,10 @@ interface Chat {
 }
 
 const navigationItems = [
-  { icon: Home, label: 'Home', shortcut: '⌘ H', active: true },
-  { icon: Folder, label: 'Library', shortcut: '⌘ T', active: false },
-  { icon: HistoryIcon, label: 'History', shortcut: '⌘ G', active: false },
-  { icon: Explore, label: 'Explore', shortcut: '⌘ L', active: false },
+  { icon: <img src={homeicon} alt="Home" className="w-5 h-5" />, label: 'Home', shortcut: '⌘ H', active: true },
+  { icon: <Folder className="w-5 h-5 text-gray-700" />, label: 'Library', shortcut: '⌘ T', active: false },
+  { icon: <HistoryIcon className="w-5 h-5 text-gray-700" />, label: 'History', shortcut: '⌘ G', active: false },
+  { icon: <Explore className="w-5 h-5 text-gray-700" />, label: 'Explore', shortcut: '⌘ L', active: false },
 ];
 
 const Sidebar: React.FC<{
@@ -48,35 +49,32 @@ const Sidebar: React.FC<{
       <div className="w-16 h-screen bg-[#f8f9fc] border-r border-gray-200 flex flex-col items-center py-4">
         <button 
           onClick={onNewChat}
-          className="mb-4  rounded-lg flex items-center justify-center  transition-colors"
+          className="mb-4 rounded-lg flex items-center justify-center transition-colors"
         >
           <img src={smalllogo} alt="Logo" className="w-14 h-12" />
         </button>
-        
+
         <button 
           onClick={onToggle} 
           className="mb-6 p-2 hover:bg-gray-200 rounded-lg transition-colors"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
-        
+
         <div className="flex flex-col gap-2">
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.label}
-                className={`p-2.5 rounded-lg transition-colors ${
-                  item.active 
-                    ? 'bg-white shadow-sm border border-gray-100' 
-                    : 'hover:bg-gray-200'
-                }`}
-                title={item.label}
-              >
-                <Icon className="w-5 h-5 text-gray-700" />
-              </button>
-            );
-          })}
+          {navigationItems.map((item) => (
+            <button
+              key={item.label}
+              className={`p-2.5 rounded-lg transition-colors ${
+                item.active 
+                  ? 'bg-white shadow-sm border border-gray-100' 
+                  : 'hover:bg-gray-200'
+              }`}
+              title={item.label}
+            >
+              {item.icon}
+            </button>
+          ))}
         </div>
       </div>
     );
@@ -97,7 +95,7 @@ const Sidebar: React.FC<{
             <ChevronLeft className="w-4 h-4" />
           </button>
         </div>
-        
+
         {/* Search */}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
@@ -111,32 +109,29 @@ const Sidebar: React.FC<{
         </div>
       </div>
 
-  
+ 
       <div className="px-3 py-2">
-        {navigationItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.label}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg mb-1 transition-colors ${
-                item.active
-                  ? 'bg-white shadow-sm border border-gray-100'
-                  : 'hover:bg-gray-100'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Icon className="w-5 h-5 text-gray-700" />
-                <span className="text-sm text-gray-700">{item.label}</span>
-              </div>
-              <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
-                {item.shortcut}
-              </span>
-            </button>
-          );
-        })}
+        {navigationItems.map((item) => (
+          <button
+            key={item.label}
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-lg mb-1 transition-colors ${
+              item.active
+                ? 'bg-white shadow-sm border border-gray-100'
+                : 'hover:bg-gray-100'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              {item.icon}
+              <span className="text-sm text-gray-700">{item.label}</span>
+            </div>
+            <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+              {item.shortcut}
+            </span>
+          </button>
+        ))}
       </div>
 
-
+    
       <div className="flex-1 overflow-y-auto px-3 py-2">
         <h3 className="text-sm font-semibold text-gray-900 mb-2 px-1">Recent Chats</h3>
         <div className="space-y-1">
@@ -161,9 +156,9 @@ const Sidebar: React.FC<{
         </button>
       </div>
 
-      {/* Bottom Cards */}
-      <div className="p-3 space-y-2">
    
+      <div className="p-3 space-y-2">
+ 
         <div className="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 border border-gray-200 rounded-lg p-3">
           <div className="flex items-center justify-between">
             <div>
